@@ -1,0 +1,68 @@
+// Media Query Breakpoints
+$breakpoint-mobile: 640px;
+$breakpoint-tablet: 768px;
+$breakpoint-desktop: 1024px;
+$breakpoint-wide: 1280px;
+
+@mixin mobile {
+  @media (max-width: #{$breakpoint-mobile - 1px}) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media (max-width: #{$breakpoint-desktop - 1px}) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media (min-width: #{$breakpoint-desktop}) {
+    @content;
+  }
+}
+
+// Flex Utilities
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+// Natural Agriculture Card Surface
+@mixin card-surface {
+  background-color: #ffffff;
+  border: 1px solid #E5E4DA;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(41, 46, 39, 0.04), 0 1px 2px rgba(41, 46, 39, 0.02);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+  &:hover {
+    border-color: #D5D3C7;
+    box-shadow: 0 2px 5px rgba(41, 46, 39, 0.06);
+  }
+}
+
+// Custom Scrollbar
+@mixin custom-scrollbar {
+  &::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  &::-webkit-scrollbar-track {
+    background: #F7F6F0;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: #D5D3C7;
+    border-radius: 4px;
+    &:hover {
+      background: #A7B69A;
+    }
+  }
+}

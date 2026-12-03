@@ -1,0 +1,156 @@
+{
+  "accuracy": 0.9394,
+  "total_samples": 2805,
+  "confusion_matrix": [
+    [
+      403,
+      2,
+      1,
+      0,
+      11,
+      0,
+      4,
+      4
+    ],
+    [
+      3,
+      157,
+      34,
+      0,
+      4,
+      1,
+      1,
+      0
+    ],
+    [
+      0,
+      3,
+      370,
+      1,
+      4,
+      1,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      178,
+      8,
+      3,
+      0,
+      0
+    ],
+    [
+      0,
+      14,
+      8,
+      0,
+      330,
+      0,
+      2,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0,
+      2,
+      318,
+      14,
+      0
+    ],
+    [
+      3,
+      3,
+      0,
+      0,
+      2,
+      3,
+      269,
+      0
+    ],
+    [
+      2,
+      0,
+      0,
+      13,
+      1,
+      15,
+      0,
+      610
+    ]
+  ],
+  "class_labels": [
+    "Tomato___Bacterial_spot",
+    "Tomato___Early_blight",
+    "Tomato___Late_blight",
+    "Tomato___Leaf_Mold",
+    "Tomato___Septoria_leaf_spot",
+    "Tomato___Spider_mites_Two_spotted_spider_mite",
+    "Tomato___Target_Spot",
+    "Tomato___Tomato_Yellow_Leaf_Curl_Virus"
+  ],
+  "per_class": {
+    "Tomato___Bacterial_spot": {
+      "precision": 0.9805,
+      "recall": 0.9482,
+      "f1_score": 0.9641,
+      "support": 425
+    },
+    "Tomato___Early_blight": {
+      "precision": 0.8771,
+      "recall": 0.785,
+      "f1_score": 0.8285,
+      "support": 200
+    },
+    "Tomato___Late_blight": {
+      "precision": 0.8916,
+      "recall": 0.9737,
+      "f1_score": 0.9308,
+      "support": 380
+    },
+    "Tomato___Leaf_Mold": {
+      "precision": 0.9271,
+      "recall": 0.9368,
+      "f1_score": 0.9319,
+      "support": 190
+    },
+    "Tomato___Septoria_leaf_spot": {
+      "precision": 0.9116,
+      "recall": 0.9322,
+      "f1_score": 0.9218,
+      "support": 354
+    },
+    "Tomato___Spider_mites_Two_spotted_spider_mite": {
+      "precision": 0.9326,
+      "recall": 0.9493,
+      "f1_score": 0.9408,
+      "support": 335
+    },
+    "Tomato___Target_Spot": {
+      "precision": 0.9244,
+      "recall": 0.9607,
+      "f1_score": 0.9422,
+      "support": 280
+    },
+    "Tomato___Tomato_Yellow_Leaf_Curl_Virus": {
+      "precision": 0.9935,
+      "recall": 0.9516,
+      "f1_score": 0.9721,
+      "support": 641
+    }
+  },
+  "macro_avg": {
+    "precision": 0.9298,
+    "recall": 0.9297,
+    "f1_score": 0.929
+  },
+  "weighted_avg": {
+    "precision": 0.9404,
+    "recall": 0.9394,
+    "f1_score": 0.9393
+  }
+}

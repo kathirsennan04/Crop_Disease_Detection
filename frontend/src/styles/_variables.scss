@@ -1,0 +1,69 @@
+// AgriVision Botanical Agriculture Palette
+// Light botanical and natural agricultural theme
+$color-primary: #657747;          // Muted Olive Green
+$color-primary-hover: #526139;    // Deep Olive
+$color-primary-dark: #3E4B2B;     // Forest Olive
+$color-primary-light: #EFF2EA;    // Light Botanical Tint
+$color-primary-border: #D1DCBF;   // Soft Olive Border
+
+$color-secondary: #A7B69A;        // Soft Sage
+$color-secondary-light: #F2F5EF;  // Sage Tint
+
+// Backgrounds
+$bg-body: #F7F6F0;                // Warm Ivory
+$bg-surface: #FFFFFF;             // Pure Crisp White
+$bg-surface-subtle: #EFEFE8;      // Subtle Warm Surface
+$bg-surface-hover: #F3F3EC;       // Warm Hover State
+$bg-sidebar: #FFFFFF;             // Clean Crisp Sidebar
+
+// Typography Colors
+$text-main: #292E27;              // Deep Charcoal
+$text-muted: #6C7467;             // Muted Botanical Slate
+$text-subtle: #8D9588;            // Subtle Ash Green
+$text-light: #FFFFFF;
+
+// Borders & Dividers
+$border-light: #E5E4DA;           // Subtle Warm Grey
+$border-medium: #D5D3C7;          // Muted Separator
+$border-focus: #657747;
+
+// Status & Severity Colors (Natural & Restrained)
+$status-success: #657747;
+$status-success-bg: #EFF2EA;
+$status-success-border: #D6DFC9;
+
+$status-warning: #B45309;         // Muted Amber
+$status-warning-bg: #FEF7ED;
+$status-warning-border: #FED7AA;
+
+$status-danger: #A84234;          // Restrained Earthy Red
+$status-danger-bg: #FDF2F0;
+$status-danger-border: #F8C8C3;
+
+$status-info: #486581;            // Slate Blue
+$status-info-bg: #F0F4F8;
+$status-info-border: #D9E2EC;
+
+$status-neutral: #5A6256;         // Earth Neutral
+$status-neutral-bg: #EFEFEA;
+$status-neutral-border: #DDDCD2;
+
+// Shadows (Subtle, realistic, no neon glows)
+$shadow-sm: 0 1px 2px rgba(41, 46, 39, 0.04);
+$shadow-card: 0 1px 3px rgba(41, 46, 39, 0.05), 0 1px 2px rgba(41, 46, 39, 0.03);
+$shadow-md: 0 4px 6px -1px rgba(41, 46, 39, 0.06), 0 2px 4px -2px rgba(41, 46, 39, 0.04);
+$shadow-lg: 0 10px 15px -3px rgba(41, 46, 39, 0.07), 0 4px 6px -4px rgba(41, 46, 39, 0.03);
+
+// Radii (Compact & Consistent)
+$radius-sm: 4px;
+$radius-md: 6px;
+$radius-lg: 8px;
+$radius-full: 9999px;
+
+// Typography
+$font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+$font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+// Layout Dimensions
+$sidebar-width: 235px;            // Fixed ~235px desktop width
+$header-height: 58px;             // Compact top header

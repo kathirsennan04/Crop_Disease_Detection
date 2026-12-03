@@ -1,0 +1,306 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.diagnosis-history-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  .history-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem;
+    padding: 0.85rem 1rem;
+
+    @include tablet {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      max-width: 420px;
+
+      @include tablet {
+        max-width: 100%;
+      }
+
+      .search-icon {
+        position: absolute;
+        left: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: $text-subtle;
+      }
+
+      input {
+        width: 100%;
+        padding: 0.45rem 1.8rem 0.45rem 2.2rem;
+        border-radius: $radius-sm;
+        border: 1px solid $border-light;
+        background-color: #FFFFFF;
+        font-size: 0.825rem;
+
+        &:focus {
+          border-color: $color-primary;
+        }
+      }
+
+      .clear-search-btn {
+        position: absolute;
+        right: 8px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 1rem;
+        color: $text-muted;
+        cursor: pointer;
+        line-height: 1;
+      }
+    }
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+
+      .filter-item {
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+        font-size: 0.775rem;
+
+        .filter-label {
+          color: $text-muted;
+          font-weight: 500;
+        }
+
+        select {
+          padding: 0.4rem 0.6rem;
+          border-radius: $radius-sm;
+          border: 1px solid $border-light;
+          background-color: #FFFFFF;
+          font-size: 0.775rem;
+          color: $text-main;
+          cursor: pointer;
+
+          &:focus {
+            border-color: $color-primary;
+          }
+        }
+      }
+    }
+  }
+
+  .records-count-meta {
+    font-size: 0.75rem;
+    color: $text-muted;
+    padding: 0 0.2rem;
+  }
+
+  /* Desktop Table View */
+  .desktop-only {
+    display: block;
+    @include tablet {
+      display: none;
+    }
+  }
+
+  .mobile-only {
+    display: none;
+    @include tablet {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+  }
+
+  .history-table-container {
+    padding: 0;
+    overflow-x: auto;
+    @include custom-scrollbar;
+
+    .history-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+
+      th {
+        text-align: left;
+        padding: 0.65rem 0.85rem;
+        color: $text-muted;
+        font-size: 0.7rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        border-bottom: 1px solid $border-light;
+        background-color: $bg-surface-subtle;
+
+        &.text-right {
+          text-align: right;
+        }
+      }
+
+      td {
+        padding: 0.65rem 0.85rem;
+        border-bottom: 1px solid $border-light;
+        vertical-align: middle;
+
+        &.text-right {
+          text-align: right;
+        }
+      }
+
+      tr:last-child td {
+        border-bottom: none;
+      }
+
+      tr:hover td {
+        background-color: $bg-surface-hover;
+      }
+
+      .sample-thumbnail {
+        width: 36px;
+        height: 36px;
+        border-radius: $radius-sm;
+        background-color: $bg-surface-subtle;
+        border: 1px solid $border-light;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+      }
+
+      .crop-details {
+        display: flex;
+        flex-direction: column;
+
+        .crop-name {
+          font-weight: 600;
+          color: $text-main;
+        }
+
+        .disease-name {
+          color: $text-muted;
+          font-size: 0.75rem;
+        }
+      }
+
+      .confidence-chip {
+        display: inline-block;
+        font-family: monospace;
+        font-weight: 600;
+        font-size: 0.775rem;
+        color: $text-main;
+        background-color: $bg-surface-subtle;
+        padding: 0.15rem 0.4rem;
+        border-radius: $radius-sm;
+        border: 1px solid $border-light;
+      }
+
+      .date-stamp {
+        color: $text-subtle;
+        font-size: 0.725rem;
+      }
+
+      .actions-cell {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 0.35rem;
+      }
+    }
+  }
+
+  /* Mobile Cards */
+  .mobile-cards-list {
+    .mobile-history-card {
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+
+      .card-top-row {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+
+        .thumb-box {
+          width: 44px;
+          height: 44px;
+          border-radius: $radius-sm;
+          background-color: $bg-surface-subtle;
+          border: 1px solid $border-light;
+          overflow: hidden;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+
+          img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+          }
+        }
+
+        .info-col {
+          flex: 1;
+
+          .crop-name {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: $color-primary;
+          }
+
+          .disease-name {
+            font-size: 0.9rem;
+            color: $text-main;
+            font-weight: 600;
+            line-height: 1.2;
+          }
+
+          .date-stamp {
+            font-size: 0.68rem;
+            color: $text-subtle;
+          }
+        }
+
+        .confidence-chip {
+          font-family: monospace;
+          font-weight: 600;
+          font-size: 0.775rem;
+          color: $text-main;
+          background-color: $bg-surface-subtle;
+          padding: 0.2rem 0.4rem;
+          border-radius: $radius-sm;
+          border: 1px solid $border-light;
+        }
+      }
+
+      .card-mid-badges {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+      }
+
+      .card-footer-buttons {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        padding-top: 0.5rem;
+        border-top: 1px solid $border-light;
+      }
+    }
+  }
+}

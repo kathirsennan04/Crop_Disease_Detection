@@ -1,0 +1,43 @@
+@use './styles/variables' as *;
+@use './styles/mixins' as *;
+
+.app-container {
+  display: flex;
+  min-height: 100vh;
+  background-color: $bg-body;
+  position: relative;
+  overflow-x: hidden;
+
+  .main-wrapper {
+    flex: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    margin-left: $sidebar-width;
+    width: calc(100% - #{$sidebar-width});
+    max-width: calc(100vw - #{$sidebar-width});
+    transition: margin-left 0.2s ease;
+
+    @include tablet {
+      margin-left: 0;
+      width: 100%;
+      max-width: 100vw;
+    }
+
+    .main-content {
+      flex: 1;
+      padding: 1.5rem 1.75rem;
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+
+      @include tablet {
+        padding: 1.25rem 1rem;
+      }
+
+      @include mobile {
+        padding: 1rem 0.75rem;
+      }
+    }
+  }
+}

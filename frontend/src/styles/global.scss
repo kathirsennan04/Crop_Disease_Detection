@@ -1,0 +1,189 @@
+@use './variables' as *;
+@use './mixins' as *;
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: $font-sans;
+  background-color: $bg-body;
+  color: $text-main;
+  line-height: 1.5;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+// Typography
+h1, h2, h3, h4, h5, h6 {
+  font-family: $font-display;
+  color: $text-main;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+
+p {
+  color: $text-muted;
+}
+
+a {
+  color: $color-primary;
+  text-decoration: none;
+  transition: color 0.15s ease;
+  &:hover {
+    color: $color-primary-hover;
+  }
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  background: transparent;
+}
+
+input, select, textarea {
+  font-family: inherit;
+  font-size: 0.9rem;
+  color: $text-main;
+  background-color: #ffffff;
+  border: 1px solid $border-light;
+  border-radius: $radius-sm;
+  padding: 0.5rem 0.75rem;
+
+  &:focus {
+    outline: none;
+    border-color: $color-primary;
+    box-shadow: 0 0 0 2px rgba(101, 119, 71, 0.15);
+  }
+}
+
+// Compact, Professional Buttons
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  font-weight: 500;
+  font-size: 0.85rem;
+  padding: 0.5rem 1rem;
+  border-radius: $radius-sm;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  &.btn-primary {
+    background-color: $color-primary;
+    color: #ffffff;
+    border: 1px solid transparent;
+
+    &:hover:not(:disabled) {
+      background-color: $color-primary-hover;
+    }
+  }
+
+  &.btn-secondary {
+    background-color: #ffffff;
+    color: $text-main;
+    border: 1px solid $border-light;
+
+    &:hover:not(:disabled) {
+      background-color: $bg-surface-subtle;
+      border-color: $border-medium;
+    }
+  }
+
+  &.btn-danger {
+    background-color: $status-danger-bg;
+    color: $status-danger;
+    border: 1px solid $status-danger-border;
+
+    &:hover:not(:disabled) {
+      background-color: $status-danger;
+      color: #ffffff;
+    }
+  }
+
+  &.btn-sm {
+    padding: 0.35rem 0.65rem;
+    font-size: 0.8rem;
+    border-radius: $radius-sm;
+  }
+
+  &.btn-lg {
+    padding: 0.65rem 1.25rem;
+    font-size: 0.925rem;
+  }
+}
+
+// Cards
+.card {
+  @include card-surface;
+  padding: 1.25rem;
+
+  &.card-padded {
+    padding: 1.5rem;
+  }
+}
+
+// Natural Botanical Badges
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.2rem 0.55rem;
+  border-radius: $radius-sm;
+  line-height: 1.2;
+
+  &.badge-success {
+    background-color: $status-success-bg;
+    color: $status-success;
+    border: 1px solid $status-success-border;
+  }
+  &.badge-warning {
+    background-color: $status-warning-bg;
+    color: $status-warning;
+    border: 1px solid $status-warning-border;
+  }
+  &.badge-danger {
+    background-color: $status-danger-bg;
+    color: $status-danger;
+    border: 1px solid $status-danger-border;
+  }
+  &.badge-info {
+    background-color: $status-info-bg;
+    color: $status-info;
+    border: 1px solid $status-info-border;
+  }
+  &.badge-neutral {
+    background-color: $status-neutral-bg;
+    color: $status-neutral;
+    border: 1px solid $status-neutral-border;
+  }
+}
+
+// Subtle Animations
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}

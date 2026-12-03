@@ -1,0 +1,221 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(41, 46, 39, 0.4);
+  backdrop-filter: blur(1px);
+  z-index: 998;
+
+  @include desktop {
+    display: none;
+  }
+}
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: $sidebar-width;
+  background-color: $bg-sidebar;
+  border-right: 1px solid $border-light;
+  display: flex;
+  flex-direction: column;
+  z-index: 999;
+  transition: transform 0.2s ease;
+
+  @include tablet {
+    transform: translateX(-100%);
+    box-shadow: $shadow-lg;
+
+    &.sidebar-open {
+      transform: translateX(0);
+    }
+  }
+
+  .sidebar-brand {
+    height: $header-height;
+    padding: 0 1.15rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    border-bottom: 1px solid $border-light;
+    background-color: #FFFFFF;
+
+    .brand-icon-wrapper {
+      width: 32px;
+      height: 32px;
+      border-radius: $radius-sm;
+      background-color: $color-primary;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      h2 {
+        font-size: 1.1rem;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        color: $text-main;
+        line-height: 1.1;
+      }
+
+      .brand-subtitle {
+        font-size: 0.68rem;
+        font-weight: 600;
+        color: $text-muted;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        display: block;
+        margin-top: 1px;
+      }
+    }
+
+    .mobile-close-btn {
+      margin-left: auto;
+      color: $text-muted;
+      padding: 0.2rem;
+      border-radius: $radius-sm;
+
+      @include desktop {
+        display: none;
+      }
+
+      &:hover {
+        background-color: $bg-surface-subtle;
+        color: $text-main;
+      }
+    }
+  }
+
+  .sidebar-nav {
+    flex: 1;
+    padding: 1.15rem 0.75rem;
+    overflow-y: auto;
+    @include custom-scrollbar;
+
+    .nav-section-title {
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: $text-subtle;
+      padding: 0 0.5rem 0.5rem;
+    }
+
+    ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .nav-link {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.55rem 0.65rem;
+      border-radius: $radius-sm;
+      color: $text-muted;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: all 0.15s ease;
+      text-align: left;
+      position: relative;
+
+      .nav-icon {
+        flex-shrink: 0;
+        color: $text-subtle;
+        transition: color 0.15s ease;
+      }
+
+      .nav-label {
+        flex: 1;
+      }
+
+      .nav-badge {
+        font-size: 0.68rem;
+        font-weight: 600;
+        background-color: $color-primary-light;
+        color: $color-primary;
+        padding: 0.1rem 0.4rem;
+        border-radius: $radius-sm;
+        border: 1px solid $color-primary-border;
+      }
+
+      &:hover {
+        background-color: $bg-surface-subtle;
+        color: $text-main;
+
+        .nav-icon {
+          color: $color-primary;
+        }
+      }
+
+      &.active {
+        background-color: $color-primary-light;
+        color: $color-primary-dark;
+        font-weight: 600;
+
+        .nav-icon {
+          color: $color-primary;
+        }
+
+        &::before {
+          content: '';
+          position: absolute;
+          left: 0;
+          top: 6px;
+          bottom: 6px;
+          width: 3px;
+          border-radius: 0 2px 2px 0;
+          background-color: $color-primary;
+        }
+      }
+    }
+  }
+
+  .sidebar-footer {
+    padding: 0.85rem;
+    border-top: 1px solid $border-light;
+    background-color: #FFFFFF;
+
+    .station-card {
+      background-color: $bg-surface-subtle;
+      border: 1px solid $border-light;
+      border-radius: $radius-sm;
+      padding: 0.65rem 0.75rem;
+
+      .station-header {
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+        margin-bottom: 0.2rem;
+
+        .status-dot {
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          background-color: $color-primary;
+        }
+
+        .station-title {
+          font-size: 0.75rem;
+          font-weight: 600;
+          color: $text-main;
+        }
+      }
+
+      .station-meta {
+        font-size: 0.7rem;
+        color: $text-muted;
+      }
+    }
+  }
+}

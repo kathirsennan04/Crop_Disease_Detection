@@ -1,0 +1,318 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.settings-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+
+  .settings-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.15rem 1.35rem;
+
+    @include mobile {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .header-info {
+      h3 {
+        font-size: 1.05rem;
+        font-weight: 600;
+        color: $text-main;
+      }
+      p {
+        font-size: 0.775rem;
+        color: $text-muted;
+        margin-top: 2px;
+      }
+    }
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+
+    @include tablet {
+      grid-template-columns: 1fr;
+    }
+
+    .service-card {
+      display: flex;
+      flex-direction: column;
+      padding: 1.25rem;
+
+      .service-card-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 1rem;
+        padding-bottom: 0.65rem;
+        border-bottom: 1px solid $border-light;
+
+        .header-left {
+          display: flex;
+          align-items: center;
+          gap: 0.75rem;
+
+          .service-icon-box {
+            width: 36px;
+            height: 36px;
+            border-radius: $radius-sm;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            &.express {
+              background-color: $color-primary-light;
+              color: $color-primary;
+            }
+
+            &.ai {
+              background-color: #F0F4F8;
+              color: #486581;
+            }
+          }
+
+          h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: $text-main;
+          }
+
+          .service-url {
+            font-size: 0.725rem;
+            color: $text-muted;
+          }
+        }
+      }
+
+      .service-body {
+        flex: 1;
+        min-height: 130px;
+        display: flex;
+        flex-direction: column;
+
+        .service-error-box {
+          padding: 0.75rem;
+          background-color: $status-danger-bg;
+          border: 1px solid $status-danger-border;
+          border-radius: $radius-sm;
+          color: $status-danger;
+          display: flex;
+          align-items: flex-start;
+          gap: 0.65rem;
+
+          .err-details {
+            font-size: 0.775rem;
+            p {
+              color: #991B1B;
+              font-size: 0.725rem;
+              margin-top: 1px;
+            }
+          }
+        }
+
+        .status-metrics-list {
+          display: flex;
+          flex-direction: column;
+          gap: 0.4rem;
+
+          .metric-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.3rem 0;
+            font-size: 0.775rem;
+            border-bottom: 1px dashed $border-light;
+
+            &:last-child {
+              border-bottom: none;
+            }
+
+            .key {
+              color: $text-muted;
+            }
+
+            .val {
+              font-weight: 600;
+              color: $text-main;
+
+              &.highlight-green {
+                color: $color-primary;
+              }
+            }
+
+            .font-mono {
+              font-family: monospace;
+              background-color: $bg-surface-subtle;
+              padding: 0.1rem 0.35rem;
+              border-radius: 2px;
+              font-size: 0.725rem;
+            }
+          }
+        }
+      }
+
+      .service-cmd-footer {
+        margin-top: 1rem;
+        padding-top: 0.75rem;
+        border-top: 1px solid $border-light;
+
+        .cmd-header {
+          display: flex;
+          align-items: center;
+          gap: 0.35rem;
+          font-size: 0.725rem;
+          color: $text-muted;
+          font-weight: 600;
+          margin-bottom: 0.35rem;
+
+          .copy-btn {
+            margin-left: auto;
+            color: $text-muted;
+            padding: 2px;
+            cursor: pointer;
+
+            &:hover {
+              color: $color-primary;
+            }
+          }
+        }
+
+        .cmd-box {
+          background-color: #292E27;
+          color: #D1DCBF;
+          padding: 0.55rem 0.75rem;
+          border-radius: $radius-sm;
+          font-family: monospace;
+          font-size: 0.725rem;
+          overflow-x: auto;
+          white-space: pre-wrap;
+          word-break: break-all;
+        }
+      }
+    }
+  }
+
+  .bottom-settings-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+
+    @include tablet {
+      grid-template-columns: 1fr;
+    }
+
+    .station-prefs-card, .env-config-card {
+      padding: 1.25rem;
+
+      .card-top-line {
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+        margin-bottom: 0.25rem;
+
+        h4 {
+          font-size: 0.95rem;
+          font-weight: 600;
+          color: $text-main;
+        }
+      }
+
+      .card-desc {
+        font-size: 0.75rem;
+        color: $text-muted;
+        margin-bottom: 0.85rem;
+      }
+    }
+
+    .prefs-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+
+        label {
+          font-size: 0.75rem;
+          font-weight: 600;
+          color: $text-main;
+        }
+
+        input {
+          padding: 0.45rem 0.65rem;
+          font-size: 0.825rem;
+        }
+      }
+
+      .form-action-row {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-top: 0.35rem;
+
+        .save-confirm {
+          font-size: 0.725rem;
+          color: $color-primary;
+          font-weight: 600;
+        }
+      }
+    }
+
+    .config-table {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid $border-light;
+      border-radius: $radius-sm;
+      overflow: hidden;
+
+      .config-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.55rem 0.75rem;
+        font-size: 0.775rem;
+        background-color: #FFFFFF;
+        border-bottom: 1px solid $border-light;
+
+        &:last-child {
+          border-bottom: none;
+        }
+
+        &:nth-child(even) {
+          background-color: #FAF9F5;
+        }
+
+        .key {
+          font-weight: 600;
+          color: $text-main;
+        }
+
+        .val {
+          color: $text-muted;
+
+          &.font-mono {
+            font-family: monospace;
+            background-color: $bg-surface-subtle;
+            padding: 0.1rem 0.4rem;
+            border-radius: 2px;
+            color: $color-primary-dark;
+          }
+
+          &.highlight-green {
+            color: $color-primary;
+            font-weight: 600;
+          }
+        }
+      }
+    }
+  }
+}
